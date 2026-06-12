@@ -17,7 +17,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane.doe@example.com\",\n  \"phone\": \"+38640123456\"\n}"
+              "raw": "{\n  \"firstName\": \"Janez\",\n  \"lastName\": \"Novak\",\n  \"email\": \"janez.novak@example.com\",\n  \"createdAt\": \"2026-04-20T10:00:00.000Z\"\n}"
             },
             "url": "{{baseUrl}}/customers"
           }
@@ -29,7 +29,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Jane Doe Updated\",\n  \"email\": \"jane.updated@example.com\",\n  \"phone\": \"+38640999888\"\n}"
+              "raw": "{\n  \"firstName\": \"Janez\",\n  \"lastName\": \"Novak Updated\",\n  \"email\": \"janez.updated@example.com\",\n  \"createdAt\": \"2026-04-20T10:00:00.000Z\"\n}"
             },
             "url": "{{baseUrl}}/customers/1"
           }
@@ -49,7 +49,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"customerId\": 1,\n  \"make\": \"Volkswagen\",\n  \"model\": \"Golf\",\n  \"year\": 2021,\n  \"licensePlate\": \"LJ-CD-456\"\n}"
+              "raw": "{\n  \"customerId\": 1,\n  \"brand\": \"Volkswagen\",\n  \"model\": \"Golf 101\",\n  \"vin\": \"VIN00000000000101\",\n  \"registrationNumber\": \"MB-101\",\n  \"vehicleType\": \"Hatchback\",\n  \"year\": 2021,\n  \"createdAt\": \"2026-04-20T10:15:00.000Z\"\n}"
             },
             "url": "{{baseUrl}}/vehicles"
           }
@@ -61,7 +61,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"customerId\": 1,\n  \"make\": \"Volkswagen\",\n  \"model\": \"Passat\",\n  \"year\": 2022,\n  \"licensePlate\": \"LJ-EF-789\"\n}"
+              "raw": "{\n  \"customerId\": 1,\n  \"brand\": \"Volkswagen\",\n  \"model\": \"Passat 101\",\n  \"vin\": \"VIN00000000000101\",\n  \"registrationNumber\": \"MB-101\",\n  \"vehicleType\": \"Sedan\",\n  \"year\": 2022,\n  \"createdAt\": \"2026-04-20T10:15:00.000Z\"\n}"
             },
             "url": "{{baseUrl}}/vehicles/1"
           }
@@ -75,25 +75,13 @@
         { "name": "Get notes", "request": { "method": "GET", "url": "{{baseUrl}}/notes" } },
         { "name": "Get note by id", "request": { "method": "GET", "url": "{{baseUrl}}/notes/1" } },
         {
-          "name": "Create note with vehicle",
+          "name": "Create note",
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"customerId\": 1,\n  \"vehicleId\": 1,\n  \"text\": \"Customer requested a tire pressure check.\"\n}"
-            },
-            "url": "{{baseUrl}}/notes"
-          }
-        },
-        {
-          "name": "Create note without vehicle",
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"customerId\": 1,\n  \"text\": \"Customer prefers email communication.\"\n}"
+              "raw": "{\n  \"customerId\": 1,\n  \"content\": \"Customer reported unusual engine noise.\",\n  \"createdAt\": \"2026-04-20T11:00:00.000Z\",\n  \"updatedAt\": \"2026-04-20T11:00:00.000Z\"\n}"
             },
             "url": "{{baseUrl}}/notes"
           }
@@ -105,7 +93,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"customerId\": 1,\n  \"vehicleId\": 1,\n  \"text\": \"Updated note text.\"\n}"
+              "raw": "{\n  \"customerId\": 1,\n  \"content\": \"Updated note text.\",\n  \"createdAt\": \"2026-04-20T11:00:00.000Z\",\n  \"updatedAt\": \"2026-04-22T09:30:00.000Z\"\n}"
             },
             "url": "{{baseUrl}}/notes/1"
           }
@@ -121,4 +109,3 @@
     }
   ]
 }
-

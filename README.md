@@ -27,7 +27,6 @@ Relationships are represented with plain numeric ids:
 
 - a vehicle has `customerId`
 - a note has `customerId`
-- a note can optionally have `vehicleId`
 
 ## Installation
 
@@ -63,9 +62,10 @@ Example JSON for `POST /customers` and `PUT /customers/:id`:
 
 ```json
 {
-  "name": "Jane Doe",
-  "email": "jane.doe@example.com",
-  "phone": "+38640123456"
+  "firstName": "Janez",
+  "lastName": "Novak",
+  "email": "janez.novak@example.com",
+  "createdAt": "2026-04-20T10:00:00.000Z"
 }
 ```
 
@@ -84,10 +84,13 @@ Example JSON for `POST /vehicles` and `PUT /vehicles/:id`:
 ```json
 {
   "customerId": 1,
-  "make": "Volkswagen",
-  "model": "Golf",
+  "brand": "Volkswagen",
+  "model": "Golf 101",
+  "vin": "VIN00000000000101",
+  "registrationNumber": "MB-101",
+  "vehicleType": "Hatchback",
   "year": 2021,
-  "licensePlate": "LJ-CD-456"
+  "createdAt": "2026-04-20T10:15:00.000Z"
 }
 ```
 
@@ -101,26 +104,17 @@ PUT    /notes/:id
 DELETE /notes/:id
 ```
 
-Example JSON for `POST /notes` and `PUT /notes/:id` with a vehicle:
+Example JSON for `POST /notes` and `PUT /notes/:id`:
 
 ```json
 {
   "customerId": 1,
-  "vehicleId": 1,
-  "text": "Customer requested a tire pressure check."
-}
-```
-
-Example JSON for `POST /notes` and `PUT /notes/:id` without a vehicle:
-
-```json
-{
-  "customerId": 1,
-  "text": "Customer prefers email communication."
+  "content": "Customer reported unusual engine noise.",
+  "createdAt": "2026-04-20T11:00:00.000Z",
+  "updatedAt": "2026-04-20T11:00:00.000Z"
 }
 ```
 
 ## Postman
 
 Use `postman-requests.json` as an example Postman collection with requests for all endpoints.
-

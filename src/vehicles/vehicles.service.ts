@@ -3,19 +3,68 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 type Vehicle = {
   id: number;
   customerId: number;
-  make: string;
+  brand: string;
   model: string;
+  vin: string;
+  registrationNumber: string;
+  vehicleType: string;
   year: number;
-  licensePlate?: string;
+  createdAt: string;
 };
+
+const brands = [
+  'Volkswagen',
+  'BMW',
+  'Audi',
+  'Mercedes-Benz',
+  'Renault',
+  'Peugeot',
+  'Ford',
+  'Toyota',
+  'Hyundai',
+  'Škoda',
+];
+
+const models = [
+  'Golf',
+  '320d',
+  'A4',
+  'C220',
+  'Megane',
+  '308',
+  'Focus',
+  'Corolla',
+  'i30',
+  'Octavia',
+];
+
+const vehicleTypes = [
+  'Hatchback',
+  'Sedan',
+  'Combi',
+  'SUV',
+];
 
 @Injectable()
 export class VehiclesService {
-  private vehicles: Vehicle[] = [
-    { id: 1, customerId: 1, make: 'Toyota', model: 'Corolla', year: 2020, licensePlate: 'LJ-AB-123' },
-  ];
+  private vehicles: Vehicle[] = Array.from({ length: 100 }, (_, i) => {
+    const id = i + 1;
+    const index = i % brands.length;
 
-  private nextId = 2;
+    return {
+      id,
+      customerId: id,
+      brand: brands[index],
+      model: `${models[index]} ${id}`,
+      vin: `VIN${String(id).padStart(14, '0')}`,
+      registrationNumber: `MB-${String(id).padStart(3, '0')}`,
+      vehicleType: vehicleTypes[i % vehicleTypes.length],
+      year: 2010 + (i % 15),
+      createdAt: `2026-04-${String((id % 28) + 1).padStart(2, '0')}T10:15:00.000Z`,
+    };
+  });
+
+  private nextId = 101;
 
   findAll() {
     return this.vehicles;
@@ -35,10 +84,13 @@ export class VehiclesService {
     const vehicle = {
       id: this.nextId,
       customerId: Number(data.customerId),
-      make: data.make,
+      brand: data.brand,
       model: data.model,
+      vin: data.vin,
+      registrationNumber: data.registrationNumber,
+      vehicleType: data.vehicleType,
       year: Number(data.year),
-      licensePlate: data.licensePlate,
+      createdAt: data.createdAt,
     };
 
     this.nextId += 1;
@@ -51,10 +103,13 @@ export class VehiclesService {
     const vehicle = this.findOne(id);
 
     vehicle.customerId = Number(data.customerId);
-    vehicle.make = data.make;
+    vehicle.brand = data.brand;
     vehicle.model = data.model;
+    vehicle.vin = data.vin;
+    vehicle.registrationNumber = data.registrationNumber;
+    vehicle.vehicleType = data.vehicleType;
     vehicle.year = Number(data.year);
-    vehicle.licensePlate = data.licensePlate;
+    vehicle.createdAt = data.createdAt;
 
     return vehicle;
   }
@@ -66,4 +121,3 @@ export class VehiclesService {
     return vehicle;
   }
 }
-

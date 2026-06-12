@@ -3,17 +3,31 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 type Note = {
   id: number;
   customerId: number;
-  vehicleId?: number;
-  text: string;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
 };
 
 @Injectable()
 export class NotesService {
   private notes: Note[] = [
-    { id: 1, customerId: 1, vehicleId: 1, text: 'Customer prefers morning appointments.' },
+    {
+      id: 1,
+      customerId: 1,
+      content: 'Customer reported unusual engine noise.',
+      createdAt: '2026-04-20T11:00:00.000Z',
+      updatedAt: '2026-04-20T11:00:00.000Z',
+    },
+    {
+      id: 2,
+      customerId: 2,
+      content: 'Regular maintenance scheduled for next month.',
+      createdAt: '2026-04-21T10:00:00.000Z',
+      updatedAt: '2026-04-21T10:00:00.000Z',
+    },
   ];
 
-  private nextId = 2;
+  private nextId = 3;
 
   findAll() {
     return this.notes;
@@ -33,8 +47,9 @@ export class NotesService {
     const note = {
       id: this.nextId,
       customerId: Number(data.customerId),
-      vehicleId: data.vehicleId === undefined ? undefined : Number(data.vehicleId),
-      text: data.text,
+      content: data.content,
+      createdAt: data.createdAt,
+      updatedAt: data.updatedAt,
     };
 
     this.nextId += 1;
@@ -47,8 +62,9 @@ export class NotesService {
     const note = this.findOne(id);
 
     note.customerId = Number(data.customerId);
-    note.vehicleId = data.vehicleId === undefined ? undefined : Number(data.vehicleId);
-    note.text = data.text;
+    note.content = data.content;
+    note.createdAt = data.createdAt;
+    note.updatedAt = data.updatedAt;
 
     return note;
   }
@@ -60,4 +76,3 @@ export class NotesService {
     return note;
   }
 }
-
