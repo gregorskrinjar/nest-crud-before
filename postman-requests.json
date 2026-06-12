@@ -1,0 +1,124 @@
+{
+  "info": {
+    "name": "nest-crud-before",
+    "description": "Example requests for the simple NestJS CRUD API before design patterns.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Customers",
+      "item": [
+        { "name": "Get customers", "request": { "method": "GET", "url": "{{baseUrl}}/customers" } },
+        { "name": "Get customer by id", "request": { "method": "GET", "url": "{{baseUrl}}/customers/1" } },
+        {
+          "name": "Create customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane.doe@example.com\",\n  \"phone\": \"+38640123456\"\n}"
+            },
+            "url": "{{baseUrl}}/customers"
+          }
+        },
+        {
+          "name": "Update customer",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Doe Updated\",\n  \"email\": \"jane.updated@example.com\",\n  \"phone\": \"+38640999888\"\n}"
+            },
+            "url": "{{baseUrl}}/customers/1"
+          }
+        },
+        { "name": "Delete customer", "request": { "method": "DELETE", "url": "{{baseUrl}}/customers/1" } }
+      ]
+    },
+    {
+      "name": "Vehicles",
+      "item": [
+        { "name": "Get vehicles", "request": { "method": "GET", "url": "{{baseUrl}}/vehicles" } },
+        { "name": "Get vehicle by id", "request": { "method": "GET", "url": "{{baseUrl}}/vehicles/1" } },
+        {
+          "name": "Create vehicle",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 1,\n  \"make\": \"Volkswagen\",\n  \"model\": \"Golf\",\n  \"year\": 2021,\n  \"licensePlate\": \"LJ-CD-456\"\n}"
+            },
+            "url": "{{baseUrl}}/vehicles"
+          }
+        },
+        {
+          "name": "Update vehicle",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 1,\n  \"make\": \"Volkswagen\",\n  \"model\": \"Passat\",\n  \"year\": 2022,\n  \"licensePlate\": \"LJ-EF-789\"\n}"
+            },
+            "url": "{{baseUrl}}/vehicles/1"
+          }
+        },
+        { "name": "Delete vehicle", "request": { "method": "DELETE", "url": "{{baseUrl}}/vehicles/1" } }
+      ]
+    },
+    {
+      "name": "Notes",
+      "item": [
+        { "name": "Get notes", "request": { "method": "GET", "url": "{{baseUrl}}/notes" } },
+        { "name": "Get note by id", "request": { "method": "GET", "url": "{{baseUrl}}/notes/1" } },
+        {
+          "name": "Create note with vehicle",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 1,\n  \"vehicleId\": 1,\n  \"text\": \"Customer requested a tire pressure check.\"\n}"
+            },
+            "url": "{{baseUrl}}/notes"
+          }
+        },
+        {
+          "name": "Create note without vehicle",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 1,\n  \"text\": \"Customer prefers email communication.\"\n}"
+            },
+            "url": "{{baseUrl}}/notes"
+          }
+        },
+        {
+          "name": "Update note",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": 1,\n  \"vehicleId\": 1,\n  \"text\": \"Updated note text.\"\n}"
+            },
+            "url": "{{baseUrl}}/notes/1"
+          }
+        },
+        { "name": "Delete note", "request": { "method": "DELETE", "url": "{{baseUrl}}/notes/1" } }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
+
