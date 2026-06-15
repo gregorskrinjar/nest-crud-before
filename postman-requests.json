@@ -10,6 +10,12 @@
       "item": [
         { "name": "Get customers", "request": { "method": "GET", "url": "{{baseUrl}}/customers" } },
         { "name": "Get customer by id", "request": { "method": "GET", "url": "{{baseUrl}}/customers/1" } },
+        { "name": "Search customers", "request": { "method": "GET", "url": "{{baseUrl}}/customers/search?query=Ime1" } },
+        { "name": "Sort customers by date", "request": { "method": "GET", "url": "{{baseUrl}}/customers/sort/by-date" } },
+        { "name": "Filter customers by month", "request": { "method": "GET", "url": "{{baseUrl}}/customers/filter/by-month?month=4&year=2026" } },
+        { "name": "Get customers with details", "request": { "method": "GET", "url": "{{baseUrl}}/customers-with-details" } },
+        { "name": "Get customer details", "request": { "method": "GET", "url": "{{baseUrl}}/customers/1/details" } },
+        { "name": "Get customer notes", "request": { "method": "GET", "url": "{{baseUrl}}/customers/1/notes" } },
         {
           "name": "Create customer",
           "request": {
@@ -42,6 +48,7 @@
       "item": [
         { "name": "Get vehicles", "request": { "method": "GET", "url": "{{baseUrl}}/vehicles" } },
         { "name": "Get vehicle by id", "request": { "method": "GET", "url": "{{baseUrl}}/vehicles/1" } },
+        { "name": "Search vehicles", "request": { "method": "GET", "url": "{{baseUrl}}/vehicles/search?query=Golf" } },
         {
           "name": "Create vehicle",
           "request": {

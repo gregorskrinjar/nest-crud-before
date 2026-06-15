@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 
 type Vehicle = {
   id: number;
@@ -70,7 +70,21 @@ export class VehiclesService {
     return this.vehicles;
   }
 
+  search(query: string) {
+    const value = (query || '').toLowerCase();
+
+    return this.vehicles.filter((vehicle) => (
+      vehicle.brand.toLowerCase().includes(value)
+      || vehicle.model.toLowerCase().includes(value)
+      || vehicle.vin.toLowerCase().includes(value)
+      || vehicle.registrationNumber.toLowerCase().includes(value)
+      || vehicle.vehicleType.toLowerCase().includes(value)
+    ));
+  }
+
   findOne(id: number) {
+    this.checkId(id);
+
     const vehicle = this.vehicles.find((item) => item.id === id);
 
     if (!vehicle) {
@@ -78,6 +92,10 @@ export class VehiclesService {
     }
 
     return vehicle;
+  }
+
+  findByCustomerId(customerId: number) {
+    return this.vehicles.filter((vehicle) => vehicle.customerId === customerId);
   }
 
   create(data: any) {
@@ -119,5 +137,11 @@ export class VehiclesService {
     this.vehicles = this.vehicles.filter((item) => item.id !== id);
 
     return vehicle;
+  }
+
+  private checkId(id: number) {
+    if (!Number.isInteger(id) || id <= 0) {
+      throw new BadRequestException('ID must be a positive number');
+    }
   }
 }

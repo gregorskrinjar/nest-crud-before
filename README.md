@@ -53,6 +53,12 @@ http://localhost:3000
 ```text
 GET    /customers
 GET    /customers/:id
+GET    /customers/search?query=
+GET    /customers/sort/by-date
+GET    /customers/filter/by-month?month=&year=
+GET    /customers/:id/details
+GET    /customers/:id/notes
+GET    /customers-with-details
 POST   /customers
 PUT    /customers/:id
 DELETE /customers/:id
@@ -74,6 +80,7 @@ Example JSON for `POST /customers` and `PUT /customers/:id`:
 ```text
 GET    /vehicles
 GET    /vehicles/:id
+GET    /vehicles/search?query=
 POST   /vehicles
 PUT    /vehicles/:id
 DELETE /vehicles/:id
@@ -113,6 +120,50 @@ Example JSON for `POST /notes` and `PUT /notes/:id`:
   "createdAt": "2026-04-20T11:00:00.000Z",
   "updatedAt": "2026-04-20T11:00:00.000Z"
 }
+```
+
+## Extended endpoint examples
+
+Search customers by first name, last name, or email:
+
+```text
+GET /customers/search?query=Ime1
+```
+
+Sort customers by `createdAt` ascending:
+
+```text
+GET /customers/sort/by-date
+```
+
+Filter customers by created month and year:
+
+```text
+GET /customers/filter/by-month?month=4&year=2026
+```
+
+Get all customers with their vehicles and notes:
+
+```text
+GET /customers-with-details
+```
+
+Get one customer with vehicles and notes:
+
+```text
+GET /customers/1/details
+```
+
+Get notes for one customer:
+
+```text
+GET /customers/1/notes
+```
+
+Search vehicles by brand, model, VIN, registration number, or vehicle type:
+
+```text
+GET /vehicles/search?query=Golf
 ```
 
 ## Postman

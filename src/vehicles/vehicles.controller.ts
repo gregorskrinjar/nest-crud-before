@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Put, Query } from '@nestjs/common';
 import { VehiclesService } from './vehicles.service';
 
 @Controller('vehicles')
@@ -8,6 +8,11 @@ export class VehiclesController {
   @Get()
   findAll() {
     return this.vehiclesService.findAll();
+  }
+
+  @Get('search')
+  search(@Query('query') query: string) {
+    return this.vehiclesService.search(query);
   }
 
   @Get(':id')
@@ -30,4 +35,3 @@ export class VehiclesController {
     return this.vehiclesService.remove(Number(id));
   }
 }
-

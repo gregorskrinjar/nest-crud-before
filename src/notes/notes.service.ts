@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 
 type Note = {
   id: number;
@@ -34,6 +34,8 @@ export class NotesService {
   }
 
   findOne(id: number) {
+    this.checkId(id);
+
     const note = this.notes.find((item) => item.id === id);
 
     if (!note) {
@@ -41,6 +43,10 @@ export class NotesService {
     }
 
     return note;
+  }
+
+  findByCustomerId(customerId: number) {
+    return this.notes.filter((note) => note.customerId === customerId);
   }
 
   create(data: any) {
@@ -74,5 +80,11 @@ export class NotesService {
     this.notes = this.notes.filter((item) => item.id !== id);
 
     return note;
+  }
+
+  private checkId(id: number) {
+    if (!Number.isInteger(id) || id <= 0) {
+      throw new BadRequestException('ID must be a positive number');
+    }
   }
 }
